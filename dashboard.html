@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">All Goals</h2>
+
+    {% for goal in goals %}
+
+    <div class="card p-3 mb-3 shadow">
+
+        <h4>{{ goal.title }}</h4>
+
+        <p>{{ goal.description }}</p>
+
+        <p>
+            <strong>Target:</strong> {{ goal.target }}
+        </p>
+
+        <p>
+            <strong>Weightage:</strong> {{ goal.weightage }}%
+        </p>
+
+        <a href="/delete-goal/{{ loop.index0 }}"
+           class="btn btn-danger">
+           Delete
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
